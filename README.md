@@ -5,9 +5,9 @@
 
 A registry of reproducible sound stimuli. Share the recipe, get the same sound, and check that it does what it says.
 
-[Open the registry](https://hyeonjoong.github.io/stimbank/) | [Studio](https://hyeonjoong.github.io/stimbank/#/new) | [Hugging Face Space](https://huggingface.co/spaces/jjjooong/stimbank) | [Recipe format](spec/recipe-v1.md) | [한국어](README.ko.md)
+[Open the registry](https://hyeonjoong.github.io/stimbank/) | [Studio](https://hyeonjoong.github.io/stimbank/#/new) | [Hugging Face Space](https://huggingface.co/spaces/jjjooong/stimbank) | [Recipe format](https://github.com/hyeonjoong/stimbank/blob/main/spec/recipe-v1.md) | [한국어](https://github.com/hyeonjoong/stimbank/blob/main/README.ko.md)
 
-[![The stimbank website showing a 7 Hz monaural beat as two waveforms on chart paper](docs/screenshot.jpg)](https://hyeonjoong.github.io/stimbank/)
+[![The stimbank website showing a 7 Hz monaural beat as two waveforms on chart paper](https://raw.githubusercontent.com/hyeonjoong/stimbank/main/docs/screenshot.jpg)](https://hyeonjoong.github.io/stimbank/)
 
 ## Why
 
@@ -61,7 +61,7 @@ It measures your file and compares it with the entry: frequencies per ear, beat,
 
 ## Add a sound
 
-Use the [Studio](https://hyeonjoong.github.io/stimbank/#/new). It builds the entry and opens a pull request with the file filled in. No installation is needed. [CONTRIBUTING.md](CONTRIBUTING.md) has the details.
+Use the [Studio](https://hyeonjoong.github.io/stimbank/#/new). It builds the entry and opens a pull request with the file filled in. No installation is needed. [CONTRIBUTING.md](https://github.com/hyeonjoong/stimbank/blob/main/CONTRIBUTING.md) has the details.
 
 If you wrote one of the papers and we got your stimulus wrong, please open an issue. Corrections from authors take priority.
 
@@ -101,4 +101,4 @@ python -m http.server -d _site
 
 The Hugging Face Space is a mirror built with `stimbank build-site --space`. It reads the live registry, so it needs a new upload only when the web code changes.
 
-Code is under the [MIT License](LICENSE). Entries in `registry/` are under [CC0](registry/LICENSE.md). The fonts in `web/fonts` are IBM Plex under the SIL Open Font License.
+Code is under the [MIT License](https://github.com/hyeonjoong/stimbank/blob/main/LICENSE). Entries in `registry/` are under [CC0](https://github.com/hyeonjoong/stimbank/blob/main/registry/LICENSE.md). The fonts in `web/fonts` are IBM Plex under the SIL Open Font License.

@@ -101,3 +101,14 @@ def test_site_build_refuses_to_delete_other_folders(tmp_path):
     assert (tmp_path / "keep.txt").exists()
     with pytest.raises(SystemExit):
         build(ROOT, ROOT)
+
+
+def test_versions_agree():
+    import re
+
+    import stimbank
+
+    v = stimbank.__version__
+    assert f'version = "{v}"' in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert f"version: {v}" in (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    assert re.search(rf"^## {re.escape(v)} ", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
