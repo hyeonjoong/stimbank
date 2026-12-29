@@ -499,7 +499,7 @@ function aboutView() {
         h("p", {}, "Only synthetic sounds fit the current format. Music, speech and recordings do not."),
         h("p", {}, "An entry says that a sound was used. It does not say that the sound works."),
         h("h2", {}, "Use it from Python"),
-        h("div", { className: "block" }, h("pre", {}, "pip install git+https://github.com/hyeonjoong/stimbank\n\nimport stimbank\nentry = stimbank.load(\"choi-2023-clicks-40hz\")\naudio = stimbank.render(entry[\"recipe\"])"))))),
+        h("div", { className: "block" }, h("pre", {}, "pip install stimbank\n\nimport stimbank\nentry = stimbank.load(\"choi-2023-clicks-40hz\")\naudio = stimbank.render(entry[\"recipe\"])"))))),
   ];
 }
 

@@ -20,7 +20,7 @@
 브라우저에서는 찾아서 듣고 WAV로 받으면 됩니다. 파이썬 3.10 이상에서는 이렇게 씁니다.
 
 ```bash
-pip install git+https://github.com/hyeonjoong/stimbank
+pip install stimbank
 stimbank list pink sleep
 stimbank render jirakittayakorn-2018-binaural-3hz
 ```

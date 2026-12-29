@@ -2,6 +2,7 @@
 
 [![tests](https://github.com/hyeonjoong/stimbank/actions/workflows/tests.yml/badge.svg)](https://github.com/hyeonjoong/stimbank/actions/workflows/tests.yml)
 [![site](https://github.com/hyeonjoong/stimbank/actions/workflows/pages.yml/badge.svg)](https://hyeonjoong.github.io/stimbank/)
+[![PyPI](https://img.shields.io/pypi/v/stimbank.svg)](https://pypi.org/project/stimbank/)
 
 A registry of reproducible sound stimuli. Share the recipe, get the same sound, and check that it does what it says.
 
@@ -29,7 +30,7 @@ In the browser: find it, press Play, download the WAV.
 In Python 3.10 or newer:
 
 ```bash
-pip install git+https://github.com/hyeonjoong/stimbank
+pip install stimbank
 ```
 
 ```python
