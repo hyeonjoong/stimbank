@@ -85,7 +85,13 @@ def test_site_can_be_rebuilt_in_place(tmp_path):
         shutil.copytree(ROOT / part, root / part)
     (root / "registry").mkdir()
     shutil.copy(ROOT / "registry" / "an-2022-tone-1khz.json", root / "registry")
-    assert build(tmp_path / "out", root, jobs=1) == build(tmp_path / "out", root, jobs=1) == 1
+    out = tmp_path / "out"
+    assert build(out, root, jobs=1) == 1
+    assert "stimbank-upstream" not in (out / "index.html").read_text(encoding="utf-8")
+    assert not (out / "README.md").exists()
+    assert build(out, root, jobs=1, space=True) == 1
+    assert (out / "index.html").read_text(encoding="utf-8").count("stimbank-upstream") == 1
+    assert (out / "README.md").read_text(encoding="utf-8").startswith("---\ntitle: stimbank")
 
 
 def test_site_build_refuses_to_delete_other_folders(tmp_path):

@@ -5,7 +5,7 @@
 
 A registry of reproducible sound stimuli. Share the recipe, get the same sound, and check that it does what it says.
 
-[Open the registry](https://hyeonjoong.github.io/stimbank/) | [Studio](https://hyeonjoong.github.io/stimbank/#/new) | [Recipe format](spec/recipe-v1.md) | [한국어](README.ko.md)
+[Open the registry](https://hyeonjoong.github.io/stimbank/) | [Studio](https://hyeonjoong.github.io/stimbank/#/new) | [Hugging Face Space](https://huggingface.co/spaces/jjjooong/stimbank) | [Recipe format](spec/recipe-v1.md) | [한국어](README.ko.md)
 
 [![The stimbank website showing a 7 Hz monaural beat as two waveforms on chart paper](docs/screenshot.jpg)](https://hyeonjoong.github.io/stimbank/)
 
@@ -98,5 +98,7 @@ pytest -n auto                       # Node.js is needed for the parity tests
 stimbank build-site -o _site
 python -m http.server -d _site
 ```
+
+The Hugging Face Space is a mirror built with `stimbank build-site --space`. It reads the live registry, so it needs a new upload only when the web code changes.
 
 Code is under the [MIT License](LICENSE). Entries in `registry/` are under [CC0](registry/LICENSE.md). The fonts in `web/fonts` are IBM Plex under the SIL Open Font License.

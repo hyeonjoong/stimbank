@@ -4,6 +4,8 @@ const REPO = "https://github.com/hyeonjoong/stimbank";
 const main = document.getElementById("main");
 const SVG = "http://www.w3.org/2000/svg";
 const PREVIEW_S = 20;
+// A mirror names the main site here, so it shows new entries without a rebuild.
+const UPSTREAM = document.querySelector('meta[name="stimbank-upstream"]')?.content;
 let index = null;
 let drawn = [];
 
@@ -22,6 +24,16 @@ function h(tag, props = {}, ...kids) {
 const s = (tag, attrs) => { const e = document.createElementNS(SVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 const num = (x) => String(Number(x.toFixed(4)));
 const seconds = (d) => (d < 1 ? `${num(d * 1000)} ms` : d < 120 ? `${num(d)} s` : `${num(d / 60)} min`);
+
+async function data(path) {
+  for (const base of UPSTREAM ? [UPSTREAM, ""] : [""]) {
+    try {
+      const res = await fetch(base + path, base ? { signal: AbortSignal.timeout(6000) } : {});
+      if (res.ok) return await res.json();
+    } catch { /* try the copy that ships with this page */ }
+  }
+  return null;
+}
 
 // Traces
 
@@ -244,9 +256,9 @@ function registryView() {
 }
 
 async function entryView(id) {
-  const res = await fetch(`api/v1/entries/${encodeURIComponent(id)}.json`);
-  if (!res.ok) throw new Error(`There is no entry called ${id}.`);
-  const d = await res.json(), e = d.entry, src = e.source, p = e.presentation || {};
+  const d = await data(`api/v1/entries/${encodeURIComponent(id)}.json`);
+  if (!d) throw new Error(`The entry ${id} could not be loaded. Check the name or try again.`);
+  const e = d.entry, src = e.source, p = e.presentation || {};
   document.title = `${e.title} | stimbank`;
   const caption = h("span", { className: "sub" });
   const dichotic = normalize(e.recipe).layers.some((l) => l.channel !== "both");
@@ -501,7 +513,8 @@ async function route() {
   const [path, query] = location.hash.replace(/^#\/?/, "").split("?");
   if (location.hash === "#main") return;
   try {
-    index ??= await fetch("api/v1/index.json").then((r) => { if (!r.ok) throw new Error("The registry could not be loaded. Reload the page to try again."); return r.json(); });
+    index ??= await data("api/v1/index.json");
+    if (!index) throw new Error("The registry could not be loaded. Reload the page to try again.");
     let view;
     if (path.startsWith("s/")) view = await entryView(decodeURIComponent(path.slice(2)));
     else if (path === "new") view = studioView(index.entries.find((e) => e.id === new URLSearchParams(query).get("from")));
@@ -514,5 +527,10 @@ async function route() {
   document.querySelectorAll("nav a").forEach((a) => { if (a.getAttribute("href") === `#/${path === "new" || path === "about" ? path : ""}`) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   window.scrollTo(0, 0);
 }
+// Inside a frame, other sites refuse to load, so open them in a new tab.
+if (window.self !== window.top) document.addEventListener("click", (ev) => {
+  const a = ev.target.closest?.("a[href^='http']");
+  if (a) { a.target = "_blank"; a.rel = "noopener"; }
+});
 window.addEventListener("hashchange", route);
 route();

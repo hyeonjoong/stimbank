@@ -2,7 +2,7 @@
 
 실험에 쓴 소리를 다시 만들 수 있게 등록하는 공용 등록소입니다. 레시피를 공유하면 누구나 같은 소리를 만들고, 표기대로 소리가 나는지 확인할 수 있습니다.
 
-[등록소 열기](https://hyeonjoong.github.io/stimbank/) | [스튜디오](https://hyeonjoong.github.io/stimbank/#/new) | [기획서](docs/planning.ko.md) | [English](README.md)
+[등록소 열기](https://hyeonjoong.github.io/stimbank/) | [스튜디오](https://hyeonjoong.github.io/stimbank/#/new) | [허깅페이스](https://huggingface.co/spaces/jjjooong/stimbank) | [기획서](docs/planning.ko.md) | [English](README.md)
 
 ## 무엇을 해결하나
 

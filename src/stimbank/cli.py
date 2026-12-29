@@ -133,7 +133,7 @@ def cmd_methods(a):
 def cmd_site(a):
     from .site import build
 
-    print(f"Built {build(a.output, a.root)} entries into {a.output}")
+    print(f"Built {build(a.output, a.root, space=a.space)} entries into {a.output}")
     return 0
 
 
@@ -172,6 +172,7 @@ def parser():
     s = add("build-site", cmd_site, "Build the website and JSON API.")
     s.add_argument("-o", "--output", default="_site")
     s.add_argument("--root")
+    s.add_argument("--space", action="store_true", help="add what a static Hugging Face Space needs")
     return p
 
 
