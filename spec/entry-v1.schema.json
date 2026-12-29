@@ -1,0 +1,417 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://hyeonjoong.github.io/stimbank/spec/entry-v1.schema.json",
+ "title": "stimbank entry",
+ "type": "object",
+ "required": [
+  "stimbank",
+  "id",
+  "title",
+  "summary",
+  "origin",
+  "recipe",
+  "claims",
+  "contributors",
+  "license"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "stimbank": {
+   "const": "1"
+  },
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"
+  },
+  "title": {
+   "type": "string",
+   "minLength": 4,
+   "maxLength": 100
+  },
+  "summary": {
+   "type": "string",
+   "minLength": 10,
+   "maxLength": 400
+  },
+  "tags": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 400
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "maxLength": 400
+   }
+  },
+  "set": {
+   "type": "string",
+   "minLength": 2,
+   "maxLength": 80
+  },
+  "origin": {
+   "enum": [
+    "reconstruction",
+    "author",
+    "reference"
+   ]
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "authors",
+    "year",
+    "title",
+    "venue",
+    "doi"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "authors": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 400
+    },
+    "year": {
+     "type": "integer",
+     "minimum": 1850,
+     "maximum": 2100
+    },
+    "title": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 400
+    },
+    "venue": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 400
+    },
+    "doi": {
+     "type": "string",
+     "pattern": "^10\\.\\d{4,9}/\\S+$"
+    },
+    "pmcid": {
+     "type": "string",
+     "pattern": "^PMC\\d+$"
+    }
+   }
+  },
+  "recipe": {
+   "type": "object",
+   "required": [
+    "duration_s",
+    "layers"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "sample_rate": {
+     "enum": [
+      44100,
+      48000,
+      96000
+     ]
+    },
+    "duration_s": {
+     "type": "number",
+     "minimum": 0.001,
+     "maximum": 3600
+    },
+    "seed": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2147483647
+    },
+    "layers": {
+     "type": "array",
+     "minItems": 1,
+     "maxItems": 16,
+     "items": {
+      "type": "object",
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "type": {
+        "enum": [
+         "tone",
+         "noise",
+         "clicks"
+        ]
+       },
+       "channel": {
+        "enum": [
+         "both",
+         "left",
+         "right"
+        ]
+       },
+       "gain_dbfs": {
+        "type": "number",
+        "minimum": -96,
+        "maximum": 0
+       },
+       "start_s": {
+        "type": "number",
+        "minimum": 0
+       },
+       "duration_s": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "attack_ms": {
+        "type": "number",
+        "minimum": 0
+       },
+       "release_ms": {
+        "type": "number",
+        "minimum": 0
+       },
+       "ramp": {
+        "enum": [
+         "cosine",
+         "linear"
+        ]
+       },
+       "freq_hz": {
+        "type": "number",
+        "minimum": 1
+       },
+       "phase_deg": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 360
+       },
+       "color": {
+        "enum": [
+         "white",
+         "pink",
+         "brown"
+        ]
+       },
+       "rate_hz": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 1000
+       },
+       "width_ms": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 100
+       },
+       "polarity": {
+        "enum": [
+         "positive",
+         "alternating"
+        ]
+       },
+       "repeat": {
+        "type": "object",
+        "required": [
+         "period_ms",
+         "event_ms"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "period_ms": {
+          "type": "number",
+          "minimum": 1
+         },
+         "event_ms": {
+          "type": "number",
+          "minimum": 0.1
+         }
+        }
+       },
+       "am": {
+        "type": "object",
+        "required": [
+         "rate_hz"
+        ],
+        "additionalProperties": false,
+        "properties": {
+         "rate_hz": {
+          "type": "number",
+          "minimum": 0.01,
+          "maximum": 1000
+         },
+         "depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+         },
+         "shape": {
+          "enum": [
+           "sine",
+           "square"
+          ]
+         }
+        }
+       }
+      },
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "tone"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "freq_hz"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "noise"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "color"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "type": {
+           "const": "clicks"
+          }
+         }
+        },
+        "then": {
+         "required": [
+          "rate_hz",
+          "width_ms"
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "presentation": {
+   "type": "object",
+   "additionalProperties": false,
+   "properties": {
+    "level": {
+     "type": "object",
+     "required": [
+      "value",
+      "unit"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "value": {
+       "type": "number",
+       "minimum": -20,
+       "maximum": 130
+      },
+      "unit": {
+       "enum": [
+        "dB SPL",
+        "dB(A)",
+        "dB",
+        "dB HL",
+        "dB SL"
+       ]
+      }
+     }
+    },
+    "transducer": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 200
+    },
+    "schedule": {
+     "type": "string",
+     "minLength": 2,
+     "maxLength": 400
+    }
+   }
+  },
+  "reporting": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "status": {
+      "enum": [
+       "reported",
+       "partial",
+       "not_found"
+      ]
+     },
+     "note": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+     }
+    }
+   }
+  },
+  "claims": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "metric",
+     "value",
+     "tolerance"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "metric": {
+      "type": "string"
+     },
+     "value": {
+      "type": "number"
+     },
+     "tolerance": {
+      "type": "number",
+      "minimum": 0
+     }
+    }
+   }
+  },
+  "contributors": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "required": [
+     "github"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "github": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9-]{1,39}$"
+     }
+    }
+   }
+  },
+  "license": {
+   "const": "CC0-1.0"
+  }
+ }
+}

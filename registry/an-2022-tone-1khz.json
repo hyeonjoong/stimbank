@@ -1,0 +1,104 @@
+{
+  "stimbank": "1",
+  "id": "an-2022-tone-1khz",
+  "title": "1 kHz tone burst, 100 ms, right ear",
+  "summary": "A 100 ms tone burst used to confirm that the sensors pick up auditory evoked fields before the 40 Hz recordings.",
+  "tags": [
+    "tone burst",
+    "evoked response",
+    "MEG"
+  ],
+  "set": "An 2022",
+  "origin": "reconstruction",
+  "source": {
+    "authors": "An KM, Shim JH, Kwon H, et al.",
+    "year": 2022,
+    "title": "Detection of the 40 Hz auditory steady-state response with optically pumped magnetometers",
+    "venue": "Scientific Reports",
+    "doi": "10.1038/s41598-022-21870-5",
+    "pmcid": "PMC9606299"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 0.1,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "tone",
+        "freq_hz": 1000,
+        "channel": "right",
+        "gain_dbfs": -20,
+        "attack_ms": 5,
+        "release_ms": 5
+      }
+    ]
+  },
+  "presentation": {
+    "level": {
+      "value": 80,
+      "unit": "dB"
+    },
+    "transducer": "MEG-compatible ear tube, right ear",
+    "schedule": "230 to 240 bursts, inter-stimulus interval 1.8 to 2.3 s"
+  },
+  "reporting": {
+    "duration": {
+      "status": "partial",
+      "note": "The methods give 100 ms and the abstract gives 200 ms. The methods value is used."
+    },
+    "frequency": {
+      "status": "reported"
+    },
+    "ear_assignment": {
+      "status": "reported"
+    },
+    "ramps": {
+      "status": "not_found",
+      "note": "No ramp described in the main text; 5 ms cosine ramps assumed."
+    },
+    "level": {
+      "status": "reported"
+    },
+    "level_weighting": {
+      "status": "not_found",
+      "note": "Given as 80 dB without reference or weighting."
+    },
+    "transducer": {
+      "status": "partial",
+      "note": "Ear tube described, model not given."
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "not_found",
+      "note": "Not found in the main text; 48 kHz assumed."
+    }
+  },
+  "claims": [
+    {
+      "metric": "right.freq_hz",
+      "value": 1000,
+      "tolerance": 1
+    },
+    {
+      "metric": "right.event_ms",
+      "value": 100,
+      "tolerance": 1
+    },
+    {
+      "metric": "duration_s",
+      "value": 0.1,
+      "tolerance": 0.001
+    }
+  ],
+  "notes": [
+    "The abstract describes this tone as 200 ms long and the methods section as 100 ms. If you know which was played, please open an issue."
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

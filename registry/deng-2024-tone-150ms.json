@@ -1,0 +1,94 @@
+{
+  "stimbank": "1",
+  "id": "deng-2024-tone-150ms",
+  "title": "1000 Hz tone, 150 ms, duration oddball",
+  "summary": "The large deviant (9% of trials) in a passive oddball sequence of 800 tones that differ only in duration.",
+  "tags": [
+    "oddball",
+    "MMN",
+    "tone burst",
+    "EEG"
+  ],
+  "set": "Deng 2024",
+  "origin": "reconstruction",
+  "source": {
+    "authors": "Deng J, Zhang Y, Lu L, et al.",
+    "year": 2024,
+    "title": "Duration mismatch negativity under varying deviant conditions in individuals with high schizotypal traits",
+    "venue": "Frontiers in Psychiatry",
+    "doi": "10.3389/fpsyt.2024.1428814",
+    "pmcid": "PMC11333253"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 0.15,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "tone",
+        "freq_hz": 1000,
+        "channel": "both",
+        "gain_dbfs": -20,
+        "attack_ms": 10,
+        "release_ms": 10
+      }
+    ]
+  },
+  "presentation": {
+    "transducer": "Over-ear headphones (Bose QC35 II)",
+    "schedule": "800 tones, stimulus onset asynchrony 1000 ms"
+  },
+  "reporting": {
+    "duration": {
+      "status": "reported"
+    },
+    "frequency": {
+      "status": "reported"
+    },
+    "ramps": {
+      "status": "partial",
+      "note": "10 ms rise and fall stated; ramp shape not stated, cosine assumed."
+    },
+    "level": {
+      "status": "not_found",
+      "note": "Described only as consistent across participants."
+    },
+    "level_weighting": {
+      "status": "not_found",
+      "note": "No level given."
+    },
+    "transducer": {
+      "status": "reported"
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "not_found",
+      "note": "Not found in the main text; 48 kHz assumed."
+    }
+  },
+  "claims": [
+    {
+      "metric": "left.freq_hz",
+      "value": 1000,
+      "tolerance": 2
+    },
+    {
+      "metric": "left.event_ms",
+      "value": 150,
+      "tolerance": 1.5
+    },
+    {
+      "metric": "duration_s",
+      "value": 0.15,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

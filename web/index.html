@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stimbank</title>
+<meta name="description" content="A registry of reproducible sound stimuli. Share the recipe, get the same sound, check that it does what it says.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f7b9a8'/%3E%3Cpath d='M3 16h5l3-9 5 18 5-18 3 9h5' fill='none' stroke='%23161d57' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band top">
+  <a class="brand" href="#/">stimbank</a>
+  <nav aria-label="Main">
+    <a href="#/">Registry</a>
+    <a href="#/new">Studio</a>
+    <a href="#/about">How it works</a>
+    <a href="https://github.com/hyeonjoong/stimbank">GitHub</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1"><p class="band">Loading the registry.</p></main>
+<footer class="band foot">
+  <p>Entries record which sound was used. They are not evidence that a sound works, and nothing here is medical advice.</p>
+  <p>Code under MIT, entries under CC0. <a href="api/v1/index.json">JSON API</a> <a href="spec/recipe-v1.md">Recipe format</a></p>
+</footer>
+<noscript><p class="band">stimbank makes its sounds in your browser and needs JavaScript. The data is available as plain JSON in api/v1/index.json.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

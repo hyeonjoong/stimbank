@@ -1,0 +1,53 @@
+{
+  "stimbank": "1",
+  "id": "reference-tone-1khz",
+  "title": "Calibration tone, 1 kHz at -20 dBFS",
+  "summary": "A steady 1 kHz sine for setting playback level with a sound level meter.",
+  "tags": [
+    "calibration"
+  ],
+  "origin": "reference",
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 60,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "tone",
+        "freq_hz": 1000,
+        "channel": "both",
+        "gain_dbfs": -20,
+        "attack_ms": 20,
+        "release_ms": 20
+      }
+    ]
+  },
+  "claims": [
+    {
+      "metric": "left.freq_hz",
+      "value": 1000,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "left.peak_dbfs",
+      "value": -20,
+      "tolerance": 0.01
+    },
+    {
+      "metric": "left.rms_dbfs",
+      "value": -23.01,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "duration_s",
+      "value": 60,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

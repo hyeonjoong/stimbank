@@ -1,0 +1,71 @@
+{
+  "stimbank": "1",
+  "id": "reference-channel-check",
+  "title": "Left and right channel check",
+  "summary": "A 400 Hz tone in the left ear, then 800 Hz in the right, to catch swapped or mixed-down channels before a dichotic experiment.",
+  "tags": [
+    "calibration",
+    "dichotic"
+  ],
+  "origin": "reference",
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 4,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "tone",
+        "freq_hz": 400,
+        "channel": "left",
+        "gain_dbfs": -20,
+        "attack_ms": 20,
+        "release_ms": 20,
+        "start_s": 0,
+        "duration_s": 1.5
+      },
+      {
+        "type": "tone",
+        "freq_hz": 800,
+        "channel": "right",
+        "gain_dbfs": -20,
+        "attack_ms": 20,
+        "release_ms": 20,
+        "start_s": 2,
+        "duration_s": 1.5
+      }
+    ]
+  },
+  "claims": [
+    {
+      "metric": "left.freq_hz",
+      "value": 400,
+      "tolerance": 0.1
+    },
+    {
+      "metric": "right.freq_hz",
+      "value": 800,
+      "tolerance": 0.1
+    },
+    {
+      "metric": "left.event_count",
+      "value": 1,
+      "tolerance": 0
+    },
+    {
+      "metric": "right.event_count",
+      "value": 1,
+      "tolerance": 0
+    },
+    {
+      "metric": "duration_s",
+      "value": 4,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

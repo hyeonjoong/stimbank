@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stimbank"
+version = "0.1.0"
+description = "A registry of reproducible sound stimuli: share the recipe, get the same sound, check that it does what it says."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Hyeon-Joong Kim"}]
+keywords = ["auditory stimuli", "psychoacoustics", "reproducibility", "open science", "binaural beats", "ASSR", "sleep"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Sound/Audio :: Sound Synthesis",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-xdist>=3", "jsonschema>=4"]
+
+[project.scripts]
+stimbank = "stimbank.cli:main"
+
+[project.urls]
+Registry = "https://hyeonjoong.github.io/stimbank/"
+Source = "https://github.com/hyeonjoong/stimbank"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stimbank"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"registry" = "stimbank/_registry"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

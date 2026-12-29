@@ -1,0 +1,21 @@
+name: Correct an entry
+description: A detail in the registry does not match the study
+labels: [correction]
+body:
+  - type: input
+    id: entry
+    attributes: { label: Entry ID, placeholder: an-2022-tone-1khz }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: "What is wrong, and what is right" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Where it is stated, placeholder: "Methods, paragraph 2" }
+  - type: checkboxes
+    id: author
+    attributes:
+      label: Your role
+      options:
+        - label: I am an author of this study

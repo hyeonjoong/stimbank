@@ -1,0 +1,103 @@
+{
+  "stimbank": "1",
+  "id": "nakanishi-2023-clicks-30hz",
+  "title": "30 Hz click train, 500 ms",
+  "summary": "Half a second of 1 ms rectangular clicks at 30 Hz, one of four rates used to compare steady-state responses in schizophrenia and healthy controls.",
+  "tags": [
+    "click train",
+    "ASSR",
+    "MEG",
+    "schizophrenia"
+  ],
+  "set": "Nakanishi 2023",
+  "origin": "reconstruction",
+  "source": {
+    "authors": "Nakanishi S, Tamura S, Hirano S, et al.",
+    "year": 2023,
+    "title": "Abnormal phase entrainment of low- and high-gamma-band auditory steady-state responses in schizophrenia",
+    "venue": "Frontiers in Neuroscience",
+    "doi": "10.3389/fnins.2023.1277733",
+    "pmcid": "PMC10627971"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 0.5,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "clicks",
+        "rate_hz": 30,
+        "width_ms": 1,
+        "channel": "both",
+        "gain_dbfs": -12
+      }
+    ]
+  },
+  "presentation": {
+    "level": {
+      "value": 80,
+      "unit": "dB SPL"
+    },
+    "transducer": "Insert earphones (Etymotic ER-3A)",
+    "schedule": "Repeated with a 500 ms inter-stimulus interval until 200 clean trials were recorded"
+  },
+  "reporting": {
+    "duration": {
+      "status": "reported"
+    },
+    "pulse_width": {
+      "status": "reported"
+    },
+    "repetition_rate": {
+      "status": "reported"
+    },
+    "ramps": {
+      "status": "reported"
+    },
+    "level": {
+      "status": "reported"
+    },
+    "level_weighting": {
+      "status": "partial",
+      "note": "Called sound pressure level; no weighting or calibration method given."
+    },
+    "transducer": {
+      "status": "reported"
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "not_found",
+      "note": "Made with a hardware waveform generator; 48 kHz assumed."
+    }
+  },
+  "claims": [
+    {
+      "metric": "left.event_rate_hz",
+      "value": 30,
+      "tolerance": 0.05
+    },
+    {
+      "metric": "left.event_ms",
+      "value": 1,
+      "tolerance": 0.05
+    },
+    {
+      "metric": "left.event_count",
+      "value": 15,
+      "tolerance": 0
+    },
+    {
+      "metric": "duration_s",
+      "value": 0.5,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

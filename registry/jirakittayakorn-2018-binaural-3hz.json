@@ -1,0 +1,111 @@
+{
+  "stimbank": "1",
+  "id": "jirakittayakorn-2018-binaural-3hz",
+  "title": "3 Hz binaural beat on a 250 Hz carrier",
+  "summary": "Pure tones of 250 Hz in the left ear and 253 Hz in the right, played during N2 sleep to study its effect on sleep stages.",
+  "tags": [
+    "binaural beat",
+    "sleep",
+    "delta"
+  ],
+  "origin": "reconstruction",
+  "source": {
+    "authors": "Jirakittayakorn N, Wongsawat Y",
+    "year": 2018,
+    "title": "A Novel Insight of Effects of a 3-Hz Binaural Beat on Sleep Stages During Sleep",
+    "venue": "Frontiers in Human Neuroscience",
+    "doi": "10.3389/fnhum.2018.00387",
+    "pmcid": "PMC6165862"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 60,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "tone",
+        "freq_hz": 250,
+        "channel": "left",
+        "gain_dbfs": -20,
+        "attack_ms": 50,
+        "release_ms": 50
+      },
+      {
+        "type": "tone",
+        "freq_hz": 253,
+        "channel": "right",
+        "gain_dbfs": -20,
+        "attack_ms": 50,
+        "release_ms": 50
+      }
+    ]
+  },
+  "presentation": {
+    "level": {
+      "value": 60,
+      "unit": "dB SPL"
+    },
+    "transducer": "Wireless in-ear headphones (Beats X)",
+    "schedule": "Started at the first N2 epoch and stopped at the first N3 epoch, during one experimental night"
+  },
+  "reporting": {
+    "duration": {
+      "status": "partial",
+      "note": "Depends on sleep stage. The file is a 60 s excerpt."
+    },
+    "frequency": {
+      "status": "reported"
+    },
+    "ear_assignment": {
+      "status": "reported"
+    },
+    "ramps": {
+      "status": "not_found",
+      "note": "No ramp described in the main text; 50 ms cosine ramps assumed."
+    },
+    "level": {
+      "status": "reported"
+    },
+    "level_weighting": {
+      "status": "reported"
+    },
+    "transducer": {
+      "status": "reported"
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "not_found",
+      "note": "Not found in the main text; 48 kHz assumed."
+    }
+  },
+  "claims": [
+    {
+      "metric": "left.freq_hz",
+      "value": 250,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "right.freq_hz",
+      "value": 253,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "binaural_beat_hz",
+      "value": 3,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "duration_s",
+      "value": 60,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

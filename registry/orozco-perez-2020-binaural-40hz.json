@@ -1,0 +1,111 @@
+{
+  "stimbank": "1",
+  "id": "orozco-perez-2020-binaural-40hz",
+  "title": "40 Hz binaural beat around 400 Hz",
+  "summary": "Pure tones of 380 Hz (left) and 420 Hz (right) with equal starting phase, the gamma binaural condition of a study comparing binaural with monaural beats.",
+  "tags": [
+    "binaural beat",
+    "gamma",
+    "EEG",
+    "FFR"
+  ],
+  "set": "Orozco Perez 2020",
+  "origin": "reconstruction",
+  "source": {
+    "authors": "Orozco Perez HD, Dumas G, Lehmann A",
+    "year": 2020,
+    "title": "Binaural Beats through the Auditory Pathway: From Brainstem to Connectivity Patterns",
+    "venue": "eNeuro",
+    "doi": "10.1523/ENEURO.0232-19.2020",
+    "pmcid": "PMC7082494"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 480,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "tone",
+        "freq_hz": 380,
+        "channel": "left",
+        "gain_dbfs": -20,
+        "attack_ms": 50,
+        "release_ms": 50
+      },
+      {
+        "type": "tone",
+        "freq_hz": 420,
+        "channel": "right",
+        "gain_dbfs": -20,
+        "attack_ms": 50,
+        "release_ms": 50
+      }
+    ]
+  },
+  "presentation": {
+    "level": {
+      "value": 70,
+      "unit": "dB SPL"
+    },
+    "transducer": "Insert earphones (Etymotic ER3)",
+    "schedule": "One continuous 8 min block per condition, order pseudorandomised"
+  },
+  "reporting": {
+    "duration": {
+      "status": "reported"
+    },
+    "frequency": {
+      "status": "reported"
+    },
+    "ear_assignment": {
+      "status": "reported"
+    },
+    "ramps": {
+      "status": "not_found",
+      "note": "No ramp described in the main text; 50 ms cosine ramps assumed."
+    },
+    "level": {
+      "status": "reported"
+    },
+    "level_weighting": {
+      "status": "reported"
+    },
+    "transducer": {
+      "status": "reported"
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "reported"
+    }
+  },
+  "claims": [
+    {
+      "metric": "left.freq_hz",
+      "value": 380,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "right.freq_hz",
+      "value": 420,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "binaural_beat_hz",
+      "value": 40,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "duration_s",
+      "value": 480,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

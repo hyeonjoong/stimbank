@@ -1,0 +1,104 @@
+{
+  "stimbank": "1",
+  "id": "choi-2023-clicks-40hz",
+  "title": "40 Hz click train, 500 ms, three intervals",
+  "summary": "Half a second of 1 ms clicks at 40 Hz, repeated at three inter-stimulus intervals to test how the pause changes the response.",
+  "tags": [
+    "click train",
+    "ASSR",
+    "gamma",
+    "EEG",
+    "schizophrenia"
+  ],
+  "origin": "reconstruction",
+  "source": {
+    "authors": "Choi KM, Im CH, Yang C, et al.",
+    "year": 2023,
+    "title": "Influence of inter-stimulus interval on 40-Hz auditory steady-state response in patients with schizophrenia",
+    "venue": "Schizophrenia",
+    "doi": "10.1038/s41537-023-00377-6",
+    "pmcid": "PMC10374560"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 0.5,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "clicks",
+        "rate_hz": 40,
+        "width_ms": 1,
+        "channel": "both",
+        "gain_dbfs": -12
+      }
+    ]
+  },
+  "presentation": {
+    "level": {
+      "value": 80,
+      "unit": "dB"
+    },
+    "transducer": "Noise-cancelling headphones (Sony MDR-D777)",
+    "schedule": "Inter-stimulus interval of 500, 2000 or 3500 ms, by condition"
+  },
+  "reporting": {
+    "duration": {
+      "status": "reported"
+    },
+    "pulse_width": {
+      "status": "reported"
+    },
+    "repetition_rate": {
+      "status": "reported"
+    },
+    "ramps": {
+      "status": "partial",
+      "note": "Click shape is not stated. The recipe uses rectangular clicks."
+    },
+    "level": {
+      "status": "reported"
+    },
+    "level_weighting": {
+      "status": "not_found",
+      "note": "Given as 80 dB without reference or weighting."
+    },
+    "transducer": {
+      "status": "reported"
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "not_found",
+      "note": "Not found in the main text; 48 kHz assumed."
+    }
+  },
+  "claims": [
+    {
+      "metric": "left.event_rate_hz",
+      "value": 40,
+      "tolerance": 0.05
+    },
+    {
+      "metric": "left.event_ms",
+      "value": 1,
+      "tolerance": 0.05
+    },
+    {
+      "metric": "left.event_count",
+      "value": 20,
+      "tolerance": 0
+    },
+    {
+      "metric": "duration_s",
+      "value": 0.5,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

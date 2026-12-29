@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use a stimulus from stimbank, cite the original study and the recipe ID. To cite the registry itself, use this entry.
+title: "stimbank: a registry of reproducible sound stimuli"
+type: software
+authors:
+  - family-names: Kim
+    given-names: Hyeon-Joong
+version: 0.1.0
+date-released: 2026-12-29
+license: MIT
+repository-code: https://github.com/hyeonjoong/stimbank
+url: https://hyeonjoong.github.io/stimbank/

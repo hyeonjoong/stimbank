@@ -1,0 +1,111 @@
+{
+  "stimbank": "1",
+  "id": "papalambros-2017-pink-pulses",
+  "title": "Five pink noise pulses, 50 ms each",
+  "summary": "One block of five 50 ms pink noise pulses, timed to slow oscillations during sleep in older adults.",
+  "tags": [
+    "pink noise",
+    "sleep",
+    "slow oscillation",
+    "closed loop"
+  ],
+  "origin": "reconstruction",
+  "source": {
+    "authors": "Papalambros NA, Santostasi G, Malkani RG, et al.",
+    "year": 2017,
+    "title": "Acoustic Enhancement of Sleep Slow Oscillations and Concomitant Memory Improvement in Older Adults",
+    "venue": "Frontiers in Human Neuroscience",
+    "doi": "10.3389/fnhum.2017.00109",
+    "pmcid": "PMC5340797"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 6,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "noise",
+        "color": "pink",
+        "gain_dbfs": -24,
+        "repeat": {
+          "period_ms": 1200,
+          "event_ms": 50
+        }
+      }
+    ]
+  },
+  "presentation": {
+    "level": {
+      "value": 40,
+      "unit": "dB"
+    },
+    "transducer": "Soft sleep headphones (AcousticSheep SleepPhones SP4BM)",
+    "schedule": "Closed loop: blocks of five pulses about 1.2 s apart, then about 6 s without sound"
+  },
+  "reporting": {
+    "duration": {
+      "status": "reported"
+    },
+    "noise_spectrum": {
+      "status": "partial",
+      "note": "Called pink (1/f); band limits not given."
+    },
+    "repetition_rate": {
+      "status": "partial",
+      "note": "About 1.2 s apart; real timing follows the sleeper's slow oscillations."
+    },
+    "ramps": {
+      "status": "not_found",
+      "note": "No ramp described in the main text; none applied."
+    },
+    "level": {
+      "status": "partial",
+      "note": "Set per participant between 30 and 50 dB; 40 is the midpoint."
+    },
+    "level_weighting": {
+      "status": "not_found",
+      "note": "Given in dB without reference or weighting."
+    },
+    "transducer": {
+      "status": "reported"
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "not_found",
+      "note": "Not found in the main text; 48 kHz assumed."
+    }
+  },
+  "claims": [
+    {
+      "metric": "left.event_count",
+      "value": 5,
+      "tolerance": 0
+    },
+    {
+      "metric": "left.event_rate_hz",
+      "value": 0.8333,
+      "tolerance": 0.01
+    },
+    {
+      "metric": "left.event_ms",
+      "value": 50,
+      "tolerance": 1.5
+    },
+    {
+      "metric": "duration_s",
+      "value": 6,
+      "tolerance": 0.001
+    }
+  ],
+  "notes": [
+    "This file has fixed spacing. It shows the sound, not the closed-loop timing that the study depends on."
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

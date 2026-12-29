@@ -1,0 +1,48 @@
+{
+  "stimbank": "1",
+  "id": "reference-pink-noise",
+  "title": "Calibration pink noise at -24 dBFS RMS",
+  "summary": "Steady pink noise for setting the level of broadband stimuli and checking speakers.",
+  "tags": [
+    "calibration",
+    "pink noise"
+  ],
+  "origin": "reference",
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 60,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "noise",
+        "color": "pink",
+        "gain_dbfs": -24,
+        "attack_ms": 20,
+        "release_ms": 20
+      }
+    ]
+  },
+  "claims": [
+    {
+      "metric": "left.slope_db_oct",
+      "value": -3,
+      "tolerance": 0.3
+    },
+    {
+      "metric": "left.rms_dbfs",
+      "value": -24,
+      "tolerance": 0.7
+    },
+    {
+      "metric": "duration_s",
+      "value": 60,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,96 @@
+{
+  "stimbank": "1",
+  "id": "cerny-2026-pink-burst",
+  "title": "Pink noise burst, 50 ms with 5 ms ramps",
+  "summary": "A single 50 ms pink noise burst used at home for closed-loop stimulation of slow oscillations over five nights.",
+  "tags": [
+    "pink noise",
+    "sleep",
+    "slow oscillation",
+    "closed loop",
+    "home study"
+  ],
+  "origin": "reconstruction",
+  "source": {
+    "authors": "Černý F, Jongejan SL, Cox R, van der Heijden AC, Talamini LM",
+    "year": 2026,
+    "title": "Unsupervised Acoustic Stimulation at Home in Users with Self-Reported Maintenance Insomnia Symptoms",
+    "venue": "Sensors",
+    "doi": "10.3390/s26237381",
+    "pmcid": "PMC13861707"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 0.05,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "noise",
+        "color": "pink",
+        "gain_dbfs": -24,
+        "attack_ms": 5,
+        "release_ms": 5
+      }
+    ]
+  },
+  "presentation": {
+    "level": {
+      "value": 40,
+      "unit": "dB(A)"
+    },
+    "transducer": "Custom soft textile sleep headphones with a USB sound card (UGREEN 80864)",
+    "schedule": "Closed loop, timed to slow oscillations, over five consecutive nights"
+  },
+  "reporting": {
+    "duration": {
+      "status": "reported"
+    },
+    "noise_spectrum": {
+      "status": "partial",
+      "note": "Called pink noise; band limits not given."
+    },
+    "ramps": {
+      "status": "partial",
+      "note": "5 ms rise and fall stated; ramp shape not stated, cosine assumed."
+    },
+    "level": {
+      "status": "reported"
+    },
+    "level_weighting": {
+      "status": "reported"
+    },
+    "transducer": {
+      "status": "reported"
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "not_found",
+      "note": "Not found in the main text; 48 kHz assumed."
+    }
+  },
+  "claims": [
+    {
+      "metric": "left.event_ms",
+      "value": 50,
+      "tolerance": 1.5
+    },
+    {
+      "metric": "left.event_count",
+      "value": 1,
+      "tolerance": 0
+    },
+    {
+      "metric": "duration_s",
+      "value": 0.05,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}

@@ -1,0 +1,12 @@
+name: Request a sound
+description: Suggest a study whose sound should be in the registry
+labels: [request]
+body:
+  - type: input
+    id: doi
+    attributes: { label: DOI, placeholder: 10.1000/xyz }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "Which sound, and what you need it for" }
+    validations: { required: true }

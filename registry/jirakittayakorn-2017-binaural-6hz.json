@@ -1,0 +1,110 @@
+{
+  "stimbank": "1",
+  "id": "jirakittayakorn-2017-binaural-6hz",
+  "title": "6 Hz binaural beat on a 250 Hz carrier",
+  "summary": "Pure tones of 250 Hz in the left ear and 256 Hz in the right for 30 minutes of listening during EEG.",
+  "tags": [
+    "binaural beat",
+    "theta",
+    "EEG"
+  ],
+  "origin": "reconstruction",
+  "source": {
+    "authors": "Jirakittayakorn N, Wongsawat Y",
+    "year": 2017,
+    "title": "Brain Responses to a 6-Hz Binaural Beat: Effects on General Theta Rhythm and Frontal Midline Theta Activity",
+    "venue": "Frontiers in Neuroscience",
+    "doi": "10.3389/fnins.2017.00365",
+    "pmcid": "PMC5487409"
+  },
+  "recipe": {
+    "sample_rate": 48000,
+    "duration_s": 1800,
+    "seed": 1,
+    "layers": [
+      {
+        "type": "tone",
+        "freq_hz": 250,
+        "channel": "left",
+        "gain_dbfs": -20,
+        "attack_ms": 50,
+        "release_ms": 50
+      },
+      {
+        "type": "tone",
+        "freq_hz": 256,
+        "channel": "right",
+        "gain_dbfs": -20,
+        "attack_ms": 50,
+        "release_ms": 50
+      }
+    ]
+  },
+  "presentation": {
+    "level": {
+      "value": 65,
+      "unit": "dB SPL"
+    },
+    "transducer": "Over-ear headphones (Monster Inspiration)",
+    "schedule": "One continuous 30 min exposure after a 5 min baseline"
+  },
+  "reporting": {
+    "duration": {
+      "status": "reported"
+    },
+    "frequency": {
+      "status": "reported"
+    },
+    "ear_assignment": {
+      "status": "reported"
+    },
+    "ramps": {
+      "status": "not_found",
+      "note": "No ramp described in the main text; 50 ms cosine ramps assumed."
+    },
+    "level": {
+      "status": "reported"
+    },
+    "level_weighting": {
+      "status": "reported"
+    },
+    "transducer": {
+      "status": "reported"
+    },
+    "schedule": {
+      "status": "reported"
+    },
+    "sample_rate": {
+      "status": "not_found",
+      "note": "Not found in the main text; 48 kHz assumed."
+    }
+  },
+  "claims": [
+    {
+      "metric": "left.freq_hz",
+      "value": 250,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "right.freq_hz",
+      "value": 256,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "binaural_beat_hz",
+      "value": 6,
+      "tolerance": 0.02
+    },
+    {
+      "metric": "duration_s",
+      "value": 1800,
+      "tolerance": 0.001
+    }
+  ],
+  "contributors": [
+    {
+      "github": "hyeonjoong"
+    }
+  ],
+  "license": "CC0-1.0"
+}
